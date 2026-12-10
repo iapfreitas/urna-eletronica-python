@@ -1,7 +1,3 @@
-# Aluna: Iara Guimarães de Freitas
-# RA: 1225362
-
-
 # Import para limpar a tela
 import os
 
@@ -109,25 +105,47 @@ if total_votos == 0:
     print("\nNenhum voto foi registrado.")
 
 else:
-
+# Descobre apenas qual foi a maior quantidade de votos
     mais_votos = votos_lula
-    vencedor = "Lula"
 
     if votos_putin > mais_votos:
         mais_votos = votos_putin
-        vencedor = "Putin"
 
     if votos_xijinping > mais_votos:
         mais_votos = votos_xijinping
-        vencedor = "Xi JinPing"
 
     if votos_murmu > mais_votos:
         mais_votos = votos_murmu
-        vencedor = "Murmu"
 
+# Verifica se ninguém pontuou ou quem atingiu a pontuação máxima
     if mais_votos == 0:
         print("\nNenhum candidato recebeu votos.")
 
     else:
-        print("\nCandidato eleito à Presidência:", vencedor)
+        qtd_vencedores = 0
+        nomes_vencedores = ""
+
+        if votos_lula == mais_votos:
+            qtd_vencedores += 1
+            nomes_vencedores += "Lula "
+
+        if votos_putin == mais_votos:
+            qtd_vencedores += 1
+            nomes_vencedores += "Putin "
+
+        if votos_xijinping == mais_votos:
+            qtd_vencedores += 1
+            nomes_vencedores += "Xi JinPing "
+
+        if votos_murmu == mais_votos:
+            qtd_vencedores += 1
+            nomes_vencedores += "Murmu "
+
+# Exibe o resultado conforme a quantidade de vencedores
+    if qtd_vencedores == 1:
+        print("\nCandidato eleito à Presidência:", nomes_vencedores)
         print("Quantidade de votos:", mais_votos)
+
+    else:
+        print("\nHouve empate entre os candidatos:", nomes_vencedores)
+        print("Quantidade de votos de cada:", mais_votos)
